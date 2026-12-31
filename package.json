@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "update-spells": "node scripts/update-srd-spells.mjs"
   },
   "private": true,
   "dependencies": {

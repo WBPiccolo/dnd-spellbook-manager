@@ -4,8 +4,7 @@
         <p class="mt-1.5">{{ spellCount }} {{ spellCount === 1 ? 'spell' : 'spells' }}</p>
     </div>
     <div class="flex flex-wrap gap-2.5">
-        <button type="button" class="btn" [disabled]="!enableImport" (click)="fileUpload.click()">Import</button>
-        <input #fileUpload hidden id="file-upload" type="file" (change)="fileChanged($event)" accept=".json" />
+        <button type="button" class="btn" [disabled]="!enableImport" (click)="importClick.emit($event)">Import</button>
         <button type="button" class="btn" [disabled]="!enableExport" (click)="exportClick.emit($event)">Export</button>
         <button type="button" class="btn" [disabled]="!enableExport" (click)="printClick.emit($event)">Print</button>
     </div>

@@ -14,6 +14,7 @@ describe('SpellCardComponent', () => {
     
     fixture = TestBed.createComponent(SpellCardComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('spell', { name: 'Fireball', level: 3, description: '8d6', classes: ['Sorcerer', 'Wizard'] });
     fixture.detectChanges();
   });
 

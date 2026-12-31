@@ -40,6 +40,11 @@
       enabled:hover:bg-gray-500/20 disabled:cursor-not-allowed disabled:opacity-45;
   }
 
+  .btn-primary,
+  .btn-toggle[aria-pressed='true'] {
+    @apply border-table bg-table text-parchment enabled:hover:bg-table-raised;
+  }
+
   .field {
     @apply block min-h-11 w-full rounded-md border border-field-edge bg-field px-3 py-2 text-ink focus-visible:outline-table;
   }

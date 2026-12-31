@@ -5,12 +5,19 @@ import { Spell } from '../models/spell';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SpellFormComponent } from './features/spell-form/spell-form.component';
 import { SpellCardComponent } from './features/spell-card/spell-card.component';
+import { SpellCatalogueComponent } from './features/spell-catalogue/spell-catalogue.component';
+import { SpellImportComponent } from './features/spell-import/spell-import.component';
 import { AccordionComponent } from './features/accordion/accordion.component';
 import { SpellCostants } from '../models/spells.costants';
 import { SpellBookService } from './shared/services/spell-book.service';
+import { Edition } from './shared/services/spell-catalogue.service';
+
+/** Where a new spell comes from: the rules of an edition, or the user */
+type AddMode = Edition | 'custom';
+
 @Component({
   selector: 'app-root',
-  imports: [TopBarComponent, ReactiveFormsModule, SpellFormComponent, SpellCardComponent, AccordionComponent],
+  imports: [TopBarComponent, ReactiveFormsModule, SpellFormComponent, SpellCardComponent, SpellCatalogueComponent, SpellImportComponent, AccordionComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager
 })
@@ -19,7 +26,6 @@ export class AppComponent implements OnInit {
   schools = SpellCostants.SCHOOLS;
   levels = SpellCostants.LEVELS;
   classes = SpellCostants.CLASSES;
-  dndClassColors = SpellCostants.CLASS_COLORS;
 
   spellForm: FormGroup = new FormGroup({
     name: new FormControl<string>('', Validators.required),
@@ -34,10 +40,16 @@ export class AppComponent implements OnInit {
     isRitual: new FormControl<boolean>(false),
     requiresConcentration: new FormControl<boolean>(false),
     range: new FormControl<string>(''),
-    class: new FormControl<string>('', Validators.required),
+    classes: new FormControl<string[]>([], Validators.required),
     spellID: new FormControl<number>(-1)
   });
 
+  readonly addModes: { id: AddMode, label: string }[] = [
+    { id: '5e', label: '5E' },
+    { id: '5.5e', label: '5.5E' },
+    { id: 'custom', label: 'Custom' }
+  ];
+  addMode: AddMode = '5e';
   openAccordion: boolean = false;
   editMode: boolean = false;
   selectedSpell: Spell | null = null;
@@ -81,11 +93,6 @@ export class AppComponent implements OnInit {
     this.closeForm();
   }
 
-  manageImportClick(file: File) {
-    this.spellbookService.loadFromFile(file);
-
-  }
-
   manageExportClick() {
     this.spellbookService.exportJSON();
   }
@@ -124,13 +131,9 @@ export class AppComponent implements OnInit {
     }
   }
 
-  getClassColour(className: string): string {
-    return this.dndClassColors.get(className) || '';
-  }
-
   /** Empties the form, keeping a valid level: a null one would show up on the card */
   resetForm() {
-    this.spellForm.reset({ level: 0, isRitual: false, requiresConcentration: false });
+    this.spellForm.reset({ level: 0, classes: [], isRitual: false, requiresConcentration: false });
   }
 
   closeForm() {

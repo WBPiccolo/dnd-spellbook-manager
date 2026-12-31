@@ -1,14 +1,26 @@
 <div class="mx-auto max-w-[1320px] px-4 pb-12 sm:px-10 print:max-w-none print:p-0">
   <app-top-bar class="print:hidden" [spellCount]="spellbookService.spellBookSignal().length"
-    [enableExport]="spellbookService.spellBookSignal().length > 0" (importClick)="manageImportClick($event)"
+    [enableExport]="spellbookService.spellBookSignal().length > 0" (importClick)="spellImport.open()"
     (exportClick)="manageExportClick()" (printClick)="printSpellBook()"></app-top-bar>
 
+  <app-spell-import #spellImport></app-spell-import>
+
   <app-accordion #accordion class="mx-auto mb-8 block max-w-[860px] scroll-mt-4 print:hidden"
-    [openHeader]="editMode ? 'Edit spell' : 'New spell'" closeHeader="Add a spell" [isOpen]="openAccordion"
+    [openHeader]="editMode ? 'Edit spell' : 'Add a spell'" closeHeader="Add a spell" [isOpen]="openAccordion"
     (accordionOpened)="handleAccordionStatus($event)">
+    @if (!editMode) {
+    <div class="mb-5 flex flex-wrap gap-2.5" role="group" aria-label="Where the spell comes from">
+      @for (mode of addModes; track mode.id) {
+      <button type="button"
+        class="btn btn-toggle"
+        [attr.aria-pressed]="addMode === mode.id" (click)="addMode = mode.id">{{ mode.label }}</button>
+      }
+    </div>
+    }
+    @if (editMode || addMode === 'custom') {
     <app-spell-form [spellForm]="spellForm" [schools]="schools" [levels]="levels" [classes]="classes"></app-spell-form>
     <div class="mt-5 flex flex-wrap items-center gap-3">
-      <button type="button" class="btn border-table bg-table text-parchment enabled:hover:bg-table-raised"
+      <button type="button" class="btn btn-primary"
         [disabled]="!spellForm.valid" (click)="editMode ? manageEditClick() : manageAddClick()">
         {{ editMode ? 'Save changes' : 'Add spell' }}
       </button>
@@ -20,6 +32,11 @@
       <button type="button" class="btn ml-auto text-danger" (click)="manageDeleteClick()">Delete spell</button>
       }
     </div>
+    } @else if (openAccordion) {
+    <!-- Created only when needed: it downloads the spells -->
+    <app-spell-catalogue [edition]="addMode" [spellbook]="spellbookService.spellBookSignal()" [classes]="classes"
+      [levels]="levels" (addSpell)="spellbookService.addSpell($event)"></app-spell-catalogue>
+    }
   </app-accordion>
 
   <!-- Printed on A4: 9 cards per page, 66 x 86 mm each -->
@@ -29,7 +46,7 @@
     @for (spell of spellbookService.spellBookSignal(); track $index) {
     <app-spell-card
       class="block cursor-pointer rounded-xl transition-transform hover:-translate-y-1 motion-reduce:transition-none data-selected:outline-3 data-selected:outline-offset-4 data-selected:outline-brass print:break-inside-avoid print:outline-none!"
-      [spell]="spell" [htmlColour]="getClassColour(spell.class)" [attr.data-selected]="spell === selectedSpell ? '' : null"
+      [spell]="spell" [attr.data-selected]="spell === selectedSpell ? '' : null"
       role="button" tabindex="0" [attr.aria-label]="'Edit ' + spell.name" (click)="spellClick(spell)"
       (keydown.enter)="spellClick(spell)" (keydown.space)="$event.preventDefault(); spellClick(spell)"></app-spell-card>
     }
@@ -38,7 +55,7 @@
   @if (spellbookService.spellBookSignal().length === 0) {
   <div class="mx-auto my-16 max-w-xl text-center">
     <h2 class="mb-2 font-label text-2xl font-semibold">Your spellbook is empty</h2>
-    <p>Add your first spell, or import a spellbook you exported earlier.</p>
+    <p>Pick a spell from the rules, write your own, or import a spellbook you exported earlier.</p>
   </div>
   }
 </div>

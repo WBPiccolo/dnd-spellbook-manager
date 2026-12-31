@@ -1,0 +1,65 @@
+<dialog #dialog aria-labelledby="importTitle"
+  class="m-auto w-[min(640px,calc(100%-32px))] rounded-xl bg-parchment p-6 text-ink backdrop:bg-black/60">
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <h2 id="importTitle" class="font-label text-xl font-semibold">Import spells</h2>
+    <button type="button" class="btn" (click)="close()">Close</button>
+  </div>
+
+  <div class="mb-5 flex flex-wrap gap-2.5" role="group" aria-label="What to import">
+    <button type="button" class="btn btn-toggle" [attr.aria-pressed]="mode() === 'json'" (click)="mode.set('json')">JSON file</button>
+    <button type="button" class="btn btn-toggle" [attr.aria-pressed]="mode() === 'names'" (click)="showNames()">List of names</button>
+  </div>
+
+  @if (mode() === 'json') {
+  <p class="mb-4">Choose a spellbook you exported earlier.
+    @if (spellbookService.spellBookSignal().length > 0) {
+    <strong>It replaces all the spells you have now.</strong>
+    }
+  </p>
+  <button type="button" class="btn btn-primary" (click)="fileUpload.click()">Choose file</button>
+  <input #fileUpload hidden id="file-upload" type="file" (change)="importFile($event)" accept=".json" />
+  @if (fileError()) {
+  <p class="mt-4 text-danger" role="alert">This file is not a spellbook. Your spells have not been changed.</p>
+  }
+  } @else {
+  <div class="mb-4 flex flex-wrap items-center gap-2.5" role="group" aria-labelledby="importSource">
+    <span id="importSource" class="font-label text-[15px] font-semibold">Take them from</span>
+    @for (option of editions; track option.id) {
+    <button type="button" class="btn btn-toggle" [attr.aria-pressed]="edition() === option.id"
+      (click)="loadEdition(option.id)">{{ option.label }}</button>
+    }
+  </div>
+
+  <label for="importNames" class="field-label">Spell names, in English</label>
+  <textarea id="importNames" rows="7" class="field resize-y" placeholder="Fire Bolt&#10;Magic Missile&#10;Shield" [value]="text()"
+    (input)="changeText($event)"></textarea>
+  <p class="mt-1 text-base text-ink-soft">One per line, or separated by commas.</p>
+
+  <div class="mt-4 grid gap-1.5 text-base leading-snug wrap-anywhere" role="status">
+    @if (addedCount(); as count) {
+    <p class="font-bold">{{ count }} {{ count === 1 ? 'spell' : 'spells' }} added. The names below were not found.</p>
+    }
+    @if (catalogueError()) {
+    <p class="text-danger">The spells could not be loaded.
+      <button type="button" class="cursor-pointer underline" (click)="loadEdition(edition())">Try again</button></p>
+    } @else if (result(); as result) {
+    @if (result.toAdd.length) {
+    <p><strong>To add ({{ result.toAdd.length }}):</strong> {{ names(result.toAdd) }}</p>
+    }
+    @if (result.alreadyAdded.length) {
+    <p><strong>Already in your spellbook ({{ result.alreadyAdded.length }}):</strong> {{ names(result.alreadyAdded) }}</p>
+    }
+    @if (result.missing.length) {
+    <p class="text-danger"><strong>Not found ({{ result.missing.length }}):</strong> {{ result.missing.join(', ') }}</p>
+    <p class="text-ink-soft">Check the spelling or try the other edition. Only the spells of the free rules (SRD) are available.</p>
+    }
+    } @else {
+    <p>Loading the spells…</p>
+    }
+  </div>
+
+  <button type="button" class="btn btn-primary mt-5" [disabled]="!result()?.toAdd?.length" (click)="addFound()">
+    Add {{ result()?.toAdd?.length || '' }} {{ result()?.toAdd?.length === 1 ? 'spell' : 'spells' }}
+  </button>
+  }
+</dialog>

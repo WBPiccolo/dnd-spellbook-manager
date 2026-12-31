@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { AccordionComponent } from './accordion.component';
 
 describe('AccordionComponent', () => {
@@ -8,7 +9,8 @@ describe('AccordionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AccordionComponent]
+      imports: [AccordionComponent],
+      providers: [provideNoopAnimations()]
     })
     .compileComponents();
     

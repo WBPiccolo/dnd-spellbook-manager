@@ -1,15 +1,26 @@
-/* Parchment look, on screen only: paper stays white to save ink.
+/* The border is a gradient with the colours of the classes: it is painted behind the
+   content, because gradient borders can't have rounded corners.
    Everything else is done with Tailwind in the template */
+.spell-card {
+    border-color: transparent;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        var(--class-colours) border-box;
+    print-color-adjust: exact;
+}
+
+/* Parchment look, on screen only: paper stays white to save ink */
 @media screen {
     .spell-card {
-        background: #fdf7e3; /* parchment color */
-        background-image: 
-            radial-gradient(circle at top left, rgba(255, 255, 255, 0.4), transparent 60%),
-            radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.15), transparent 70%);
+        background:
+            radial-gradient(circle at top left, rgba(255, 255, 255, 0.4), transparent 60%) padding-box,
+            radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.15), transparent 70%) padding-box,
+            linear-gradient(#fdf7e3, #fdf7e3) padding-box, /* parchment color */
+            var(--class-colours) border-box;
         box-shadow: 0 0 15px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(0, 0, 0, 0.2);
 
         /* Ornate fantasy border */
-        border-image: url('/assets/fancy-border.png') 30 round; 
+        border-image: url('/assets/fancy-border.png') 30 round;
         border-image-slice: 30;
     }
 }

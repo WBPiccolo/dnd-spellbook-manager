@@ -97,18 +97,20 @@
             <input id="formControlComponents" type="text" formControlName="components" class="field">
         </div>
         }
-
-        @if(spellForm.controls['class']) {
-        <div class="min-w-0 flex-[1_1_150px]">
-            <label for="formControlClass" class="field-label">Class *</label>
-            <select id="formControlClass" formControlName="class" class="field">
-                @for (class of classes; track $index) {
-                <option [ngValue]="class">
-                    {{ class }}
-                </option>
-                }
-            </select>
-        </div>
-        }
     </div>
+
+    @if(spellForm.controls['classes']) {
+    <fieldset>
+        <legend class="field-label">Classes *</legend>
+        <div class="flex flex-wrap gap-2">
+            @for (class of classes; track class) {
+            <label
+                class="flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-field-edge bg-field px-3 has-checked:border-table has-checked:bg-table has-checked:text-parchment has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-table">
+                <input type="checkbox" class="sr-only" [checked]="hasClass(class)" (change)="toggleClass(class)">
+                {{ class }}
+            </label>
+            }
+        </div>
+    </fieldset>
+    }
 </form>

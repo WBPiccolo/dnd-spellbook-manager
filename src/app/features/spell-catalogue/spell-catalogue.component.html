@@ -1,0 +1,95 @@
+<div class="grid gap-4">
+  <div class="flex flex-wrap gap-4">
+    <div class="min-w-0 flex-[2_1_240px]">
+      <label for="catalogueSearch" class="field-label">Spell name</label>
+      <input id="catalogueSearch" type="search" class="field" autocomplete="off" [value]="search()"
+        (input)="search.set(value($event))">
+    </div>
+    <div class="min-w-0 flex-[1_1_130px]">
+      <label for="catalogueLevel" class="field-label">Level</label>
+      <select id="catalogueLevel" class="field" (change)="level.set(value($event))">
+        <option value="">All</option>
+        @for (option of levels(); track option) {
+        <option [value]="option">{{ option === 0 ? 'Cantrip' : option }}</option>
+        }
+      </select>
+    </div>
+    <div class="min-w-0 flex-[1_1_130px]">
+      <label for="catalogueClass" class="field-label">Class</label>
+      <select id="catalogueClass" class="field" (change)="className.set(value($event))">
+        <option value="">All</option>
+        @for (option of availableClasses(); track option) {
+        <option [value]="option" [selected]="option === className()">{{ option }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @switch (status()) {
+  @case ('loading') {
+  <p role="status">Loading the spells…</p>
+  }
+  @case ('error') {
+  <div class="flex flex-wrap items-center gap-3" role="alert">
+    <p>The spells could not be loaded.</p>
+    <button type="button" class="btn" (click)="load(edition())">Try again</button>
+  </div>
+  }
+  @case ('ready') {
+  <p class="text-ink-soft italic" role="status">
+    {{ results().length }} {{ results().length === 1 ? 'spell' : 'spells' }}. Click a spell to add it to your spellbook.
+  </p>
+  <ul class="max-h-[420px] divide-y divide-field-edge/50 overflow-y-auto rounded-md border border-field-edge bg-field">
+    @for (spell of results(); track spell.name) {
+    <li>
+      <div class="flex items-stretch">
+        <button type="button"
+          class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-table/10 focus-visible:-outline-offset-3 focus-visible:outline-table aria-disabled:cursor-default aria-disabled:bg-table/10"
+          [attr.aria-disabled]="isAdded(spell)" (click)="add(spell)">
+          <span class="w-4 shrink-0 text-center text-xl" aria-hidden="true">{{ isAdded(spell) ? '✓' : '+' }}</span>
+          <span class="min-w-0 leading-snug">
+            <span class="mr-2 font-bold">{{ spell.name }}</span>
+            <span class="text-base text-ink-soft italic">{{ spell.level === 0 ? 'Cantrip' : 'Level ' + spell.level }},
+              {{ spell.school }}{{ spell.requiresConcentration ? ', concentration' : '' }}{{ spell.isRitual ? ', ritual' : '' }}</span>
+            <span class="block text-base text-ink-soft">{{ spell.classes.join(', ') }}</span>
+          </span>
+          @if (isAdded(spell)) {
+          <span class="ml-auto shrink-0 text-base">Added</span>
+          }
+        </button>
+        <button type="button"
+          class="shrink-0 cursor-pointer px-4 text-base underline hover:bg-table/10 focus-visible:-outline-offset-3 focus-visible:outline-table"
+          [attr.aria-expanded]="openSpell() === spell.name" [attr.aria-label]="'Read ' + spell.name"
+          (click)="openSpell.set(openSpell() === spell.name ? '' : spell.name)">{{ openSpell() === spell.name ? 'Close' : 'Read' }}</button>
+      </div>
+      @if (openSpell() === spell.name) {
+      <div class="px-3 pt-1 pb-3 pl-10 text-base leading-snug wrap-anywhere">
+        <p class="mb-1.5 text-ink-soft">{{ spell.castingTime }} · {{ spell.range }} · {{ spell.duration }} · {{ spell.components }}</p>
+        <p class="whitespace-pre-line" [innerHTML]="spell.description | diceBoldPipe"></p>
+        @if (spell.atHigherLevels) {
+        <p class="mt-1.5 whitespace-pre-line" [innerHTML]="spell.atHigherLevels | diceBoldPipe"></p>
+        }
+      </div>
+      }
+    </li>
+    } @empty {
+    <li class="px-3 py-6 text-center">No spells found. Only the spells of the free rules (SRD) are listed here.</li>
+    }
+  </ul>
+  }
+  }
+
+  <p class="text-sm text-ink-soft">
+    @if (edition() === '5e') {
+    This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at
+    <a class="underline" href="https://dnd.wizards.com/resources/systems-reference-document" target="_blank" rel="noopener">dnd.wizards.com</a>.
+    The SRD 5.1 is licensed under the
+    } @else {
+    This work includes material from the System Reference Document 5.2 (“SRD 5.2”) by Wizards of the Coast LLC, available at
+    <a class="underline" href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener">dndbeyond.com/srd</a>.
+    The SRD 5.2 is licensed under the
+    }
+    <a class="underline" href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International License</a>.
+    The texts were converted to the format of this app.
+  </p>
+</div>
