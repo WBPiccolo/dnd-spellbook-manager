@@ -30,7 +30,12 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "node_modules/@fontsource/cinzel-decorative/latin-700.css",
+              "node_modules/@fontsource/cinzel/latin-600.css",
+              "node_modules/@fontsource/eb-garamond/latin-400.css",
+              "node_modules/@fontsource/eb-garamond/latin-400-italic.css",
+              "node_modules/@fontsource/eb-garamond/latin-700.css",
+              "src/styles.css"
             ],
             "scripts": []
           },
@@ -90,12 +95,38 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.css"
             ],
             "scripts": []
           }
         }
       }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
     }
   }
 }

@@ -31,4 +31,4 @@ At each operation the spellbook is saved in the local storage, too.
 
 
 ## Printing the spell
-Press the print button, although it's quite buggy.
+Press the print button: the cards are laid out on A4 paper, 9 per page (66 x 86 mm each).

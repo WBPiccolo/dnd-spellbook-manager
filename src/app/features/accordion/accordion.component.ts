@@ -1,11 +1,11 @@
 import { animate, group, state, style, transition, trigger } from '@angular/animations';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-accordion',
     imports: [],
     templateUrl: './accordion.component.html',
-    styleUrl: './accordion.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('slideInOut', [
             state('open', style({

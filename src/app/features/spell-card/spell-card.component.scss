@@ -1,65 +1,15 @@
-.spell-card {
-    border: 1px solid #ccc;
-    padding: 10px;
-    margin: 10px;
-    border-radius: 8px;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    height: 300px;
-    position: relative;
+/* Parchment look, on screen only: paper stays white to save ink.
+   Everything else is done with Tailwind in the template */
+@media screen {
+    .spell-card {
+        background: #fdf7e3; /* parchment color */
+        background-image: 
+            radial-gradient(circle at top left, rgba(255, 255, 255, 0.4), transparent 60%),
+            radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.15), transparent 70%);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(0, 0, 0, 0.2);
 
-    &__name {
-        font-size: 1.2em;
-        font-weight: bold;
-        margin-bottom: 8px;
-        border-bottom: 1px solid;
-    }
-
-    &__metadata {
-        text-align: center;
-        font-style: italic;
-        margin-bottom: 8px;
-        border-bottom: 1px solid;
-    }
-
-    &__casting-info {
-        margin-bottom: 8px;
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        border-bottom: 1px solid;
-
-        &__casting-time,
-        &__casting-range,
-        &__casting-duration {
-            margin-bottom: 4px;
-        }
-
-        &__label {
-            font-weight: bold;
-        }
-
-        &__value {
-            margin-left: 8px;
-        }
-    }
-
-    &__description,
-    &__higher-levels {
-        margin-bottom: 8px;
-    }
-
-    &__footer {
-        font-size: 0.9em;
-        color: #777;
-        width: 94%;
-        position: absolute;
-        bottom: 5px;
-        display: flex;
-        justify-content: space-around;
-        font-style: italic;
-        border-top: 1px solid;
-        padding-top: 5px;
-        left: 3%;
+        /* Ornate fantasy border */
+        border-image: url('/assets/fancy-border.png') 30 round; 
+        border-image-slice: 30;
     }
 }

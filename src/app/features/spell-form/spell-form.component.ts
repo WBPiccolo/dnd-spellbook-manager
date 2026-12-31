@@ -5,7 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
     selector: 'app-spell-form',
     imports: [ReactiveFormsModule],
     templateUrl: './spell-form.component.html',
-    styleUrl: './spell-form.component.scss'
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class SpellFormComponent {
   @Input() spellForm: FormGroup = new FormGroup({});

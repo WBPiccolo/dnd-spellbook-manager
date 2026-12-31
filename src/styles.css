@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-table: #1d2b2a;
+  --color-table-raised: #2a3d3b;
+  --color-parchment: #fdf7e3;
+  --color-field: #fffdf6;
+  --color-field-edge: #a08c66;
+  --color-ink: #2b2118;
+  --color-ink-soft: #66563f;
+  --color-brass: #dcb765;
+  --color-danger: #9c2226;
+
+  /* Font files are listed in the build styles of angular.json */
+  --font-title: 'Cinzel Decorative', Georgia, serif;
+  --font-label: 'Cinzel', Georgia, serif;
+  --font-text: 'EB Garamond', Georgia, serif;
+}
+
+/* Three 66 mm cards need 200 mm of the 210 mm of an A4 page */
+@page {
+  size: A4 portrait;
+  margin: 5mm;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-table font-text text-lg text-parchment print:min-h-0 print:bg-white;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brass;
+  }
+}
+
+/* Only what is repeated in many places: everything else is in the templates */
+@layer components {
+  .btn {
+    @apply min-h-11 cursor-pointer rounded-md border border-current px-4.5 py-2 font-label text-[15px] font-semibold
+      enabled:hover:bg-gray-500/20 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .field {
+    @apply block min-h-11 w-full rounded-md border border-field-edge bg-field px-3 py-2 text-ink focus-visible:outline-table;
+  }
+
+  .field-label {
+    @apply mb-1 block font-label text-[15px] font-semibold;
+  }
+}

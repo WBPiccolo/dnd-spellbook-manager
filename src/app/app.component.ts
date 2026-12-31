@@ -1,5 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+
 import { TopBarComponent } from './features/top-bar/top-bar.component';
 import { Spell } from '../models/spell';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -9,10 +9,10 @@ import { AccordionComponent } from './features/accordion/accordion.component';
 import { SpellCostants } from '../models/spells.costants';
 import { SpellBookService } from './shared/services/spell-book.service';
 @Component({
-    selector: 'app-root',
-    imports: [CommonModule, TopBarComponent, ReactiveFormsModule, SpellFormComponent, SpellCardComponent, AccordionComponent],
-    templateUrl: './app.component.html',
-    styleUrl: './app.component.scss'
+  selector: 'app-root',
+  imports: [TopBarComponent, ReactiveFormsModule, SpellFormComponent, SpellCardComponent, AccordionComponent],
+  templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class AppComponent implements OnInit {
 
@@ -40,10 +40,11 @@ export class AppComponent implements OnInit {
 
   openAccordion: boolean = false;
   editMode: boolean = false;
+  selectedSpell: Spell | null = null;
 
   @ViewChild('spellbook') spellbookRef!: ElementRef;
 
-  @ViewChild('accordion') accordionRef!: ElementRef;
+  @ViewChild('accordion', { read: ElementRef }) accordionRef!: ElementRef;
 
   constructor(
     public spellbookService: SpellBookService
@@ -57,10 +58,9 @@ export class AppComponent implements OnInit {
     const newSpell: Spell = this.spellForm.value;
 
     this.spellbookService.addSpell(newSpell);
-    this.spellForm.reset();
 
     this.scrollToSpellbook();
-    this.spellForm.reset();
+    this.resetForm();
   }
 
   manageEditClick() {
@@ -68,18 +68,17 @@ export class AppComponent implements OnInit {
     console.log('edit spell', spell);
     this.spellbookService.editSpell(spell);
 
-    this.exitEditMode();
     this.scrollToSpellbook();
-    this.spellForm.reset();
+    this.closeForm();
   }
 
   manageDeleteClick() {
-    const spell: Spell = this.spellForm.value;
+    // The saved spell, not the form: its name may have been changed meanwhile
+    const spell: Spell = this.selectedSpell ?? this.spellForm.value;
     console.log('manageDeleteClick', spell);
     this.spellbookService.deleteSpell(spell);
-    this.exitEditMode();
     this.scrollToSpellbook();
-    this.spellForm.reset();
+    this.closeForm();
   }
 
   manageImportClick(file: File) {
@@ -91,127 +90,19 @@ export class AppComponent implements OnInit {
     this.spellbookService.exportJSON();
   }
 
+  /** The printed layout is in the templates, with Tailwind's "print:" classes */
   printSpellBook() {
-    //https://stackoverflow.com/questions/58972025/export-html-page-to-pdf-in-angular
-    //vedere codice di fabio biondi anche
-    // const divContents = document.getElementById('printHere')?.innerHTML;
-    // const printWindow = window.open('', '', 'height=400,width=800');
-    // console.log(divContents);
-    // if (divContents && printWindow) {
-    //   printWindow.document.write(divContents);
-    // }
-
-    //window.print();
-    const printElement = this.spellbookRef.nativeElement as HTMLElement;
-    const cssElement = getComputedStyle(printElement);
-    console.log(printElement);
-    const css: string = `
-        <style>
-          .spellbook {
-              display: grid;
-              grid-template-columns: 1fr 1fr 1fr;
-          }
-
-          .spell-card {
-            border: 1px solid #ccc;
-            padding: 10px;
-            margin: 10px;
-            border-radius: 8px;
-            background-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            
-            &__name {
-                font-size: 1.2em;
-                font-weight: bold;
-                margin-bottom: 8px;
-            }
-        
-            &__metadata {
-                text-align: center;
-                font-style: italic;
-                margin-bottom: 8px;
-            }
-        
-            &__casting-info {
-                margin-bottom: 8px;
-        
-                &__casting-time,
-                &__casting-range,
-                &__casting-duration {
-                    margin-bottom: 4px;
-                }
-        
-                &__label {
-                    font-weight: bold;
-                }
-        
-                &__value {
-                    margin-left: 8px;
-                }
-            }
-        
-            &__description,
-            &__higher-levels {
-                margin-bottom: 8px;
-            }
-        
-            &__footer {
-                font-size: 0.9em;
-                color: #777;
-            }
-        }
-        
-
-        </style>
-    `;
-    const htmlTemplate: string = `
-  <html>
-    <head>
-    ${css}
-    </head>
-    <body>
-    ${printElement.outerHTML}
-    </body>
-
-  `;
-    //printElement.innerHTML;
-    const printWindow = window.open('', 'PRINT', 'height=2480,width=3508');
-    if (printWindow) {
-      printWindow.document.write(htmlTemplate);
-      // printWindow.document.write('<html><head><title></title>');
-      // //TODO: Come ci passo il css?
-      // printWindow.document.write('</head><body >');
-      // printWindow.document.write(printElement.innerHTML);
-      // printWindow.document.write('</body></html>');
-      printWindow.document.close();
-      printWindow.focus();
-      setTimeout(function () { printWindow.print(); }, 1000);
-    }
-    // const mywindow = window.open('', 'PRINT', 'height=2480,width=3508');
-    // if(mywindow){
-    //   mywindow.document.write('<html><head><title>' + document.title  + '</title>');
-    //   mywindow.document.write('</head><body >');
-    //   mywindow.document.write('<h1>' + document.title  + '</h1>');
-    //   mywindow.document.write(document.getElementById('printHere')!.innerHTML);
-    //   mywindow.document.write('</body></html>');
-
-    //   mywindow.document.close(); // necessary for IE >= 10
-    //   mywindow.focus(); // necessary for IE >= 10*/
-
-    //   mywindow.print();
-    //   //mywindow.close();
-    // }
+    window.print();
   }
 
   spellClick(spell: Spell) {
     console.log('clicked spell', spell)
+    this.resetForm();
     this.spellForm.patchValue(spell);
-    if (this.openAccordion) {
-      this.openAccordion = false;
-    }
+    this.selectedSpell = spell;
     this.openAccordion = true;
     this.editMode = true;
+    this.scrollToAccordion();
   }
 
   scrollToSpellbook() {
@@ -222,31 +113,30 @@ export class AppComponent implements OnInit {
 
   scrollToAccordion() {
     if (this.accordionRef?.nativeElement) {
-      (this.accordionRef.nativeElement as HTMLElement).scrollIntoView();
+      (this.accordionRef.nativeElement as HTMLElement).scrollIntoView({ behavior: 'smooth' });
     }
   }
 
   handleAccordionStatus(data: boolean) {
     this.openAccordion = data;
     if (!data) {
-      this.spellForm.reset();
+      this.closeForm();
     }
   }
 
   getClassColour(className: string): string {
-  return this.dndClassColors.get(className) || '';
-}
+    return this.dndClassColors.get(className) || '';
+  }
 
-  /**
-   * Checks if at least one of the form field has a value
-   */
-  get spellFormNotEmpty(): boolean {
-  const formValues: any[] = Object.values(this.spellForm.value);
-  return formValues.filter(val => !!val).length > 0;
-}
+  /** Empties the form, keeping a valid level: a null one would show up on the card */
+  resetForm() {
+    this.spellForm.reset({ level: 0, isRitual: false, requiresConcentration: false });
+  }
 
-exitEditMode() {
-  this.editMode = false;
-  this.openAccordion = false;
-}
+  closeForm() {
+    this.editMode = false;
+    this.openAccordion = false;
+    this.selectedSpell = null;
+    this.resetForm();
+  }
 }

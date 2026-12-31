@@ -1,10 +1,15 @@
-<div class="accordion">
-    <div class="accordion__header" (click)="toggle()">{{ isOpen? openHeader : closeHeader}}</div>
-    <div class="accordion__body" [@slideInOut]="isOpen ? 'open' : 'closed'">
+<div class="rounded-xl bg-parchment text-ink">
+    <button type="button"
+        class="flex min-h-14 w-full cursor-pointer items-center justify-between rounded-xl px-6 py-2 text-left font-label text-xl font-semibold"
+        [attr.aria-expanded]="isOpen" (click)="toggle()">
+        {{ isOpen ? openHeader : closeHeader }}
+        <span class="text-3xl leading-none" aria-hidden="true">{{ isOpen ? '−' : '+' }}</span>
+    </button>
+    <div [@slideInOut]="isOpen ? 'open' : 'closed'">
         @if(isOpen) {
-        <ng-content>
-
-        </ng-content>
+        <div class="px-6 pt-2 pb-6">
+            <ng-content></ng-content>
+        </div>
         }
     </div>
 </div>

@@ -1,35 +1,37 @@
-<div class="spell-card" [style.border-color]="htmlColour">
-    <div class="spell-card__name" [style.border-color]="htmlColour">
+<div class="spell-card flex h-full min-h-[360px] flex-col rounded-xl border-4 p-4 text-center wrap-anywhere text-ink print:h-[86mm] print:min-h-0 print:overflow-hidden print:border-2 print:p-[2.5mm]"
+    [style.border-color]="htmlColour">
+    <div class="mb-2 border-b-2 pb-1 font-title text-[25px] leading-snug font-bold print:mb-1 print:text-[17px] print:leading-tight" [style.border-color]="htmlColour">
         {{spell.name}}
     </div>
-    <div class="spell-card__metadata" [style.border-color]="htmlColour">
+    <div class="mb-2.5 border-b border-dashed pb-1 italic print:mb-1 print:text-[12px] print:leading-tight" [style.border-color]="htmlColour">
         {{formatSpellLevel(spell.level)}}
-        {{spell.school}}
-        <i>{{spell.requiresConcentration? ', Requires Concentration' : ''}} {{spell.isRitual ? ', Ritual' : ''}}</i>
+        {{spell.school}}{{spell.requiresConcentration ? ', concentration' : ''}}{{spell.isRitual ? ', ritual' : ''}}
     </div>
-    <div class="spell-card__casting-info" [style.border-color]="htmlColour">
-        <div class="spell-card__casting-time">
-            <div class="spell-card__label">Casting time</div>
-            <div class="spell-card__value">{{spell.castingTime}}</div>
+    <div class="mb-2 grid grid-cols-3 border-b pb-1 print:mb-1 print:text-[11px] print:leading-tight" [style.border-color]="htmlColour">
+        <div>
+            <div class="font-label text-[13px] font-semibold print:text-[8px]">Casting time</div>
+            <div class="italic">{{spell.castingTime}}</div>
         </div>
-        <div class="spell-card__casting-range">
-            <div class="spell-card__label">Casting range</div>
-            <div class="spell-card__value">{{spell.range}}</div>
+        <div>
+            <div class="font-label text-[13px] font-semibold print:text-[8px]">Range</div>
+            <div class="italic">{{spell.range}}</div>
         </div>
-        <div class="spell-card__casting-duration">
-            <div class="spell-card__label">Casting duration</div>
-            <div class="spell-card__value">{{spell.duration}}</div>
+        <div>
+            <div class="font-label text-[13px] font-semibold print:text-[8px]">Duration</div>
+            <div class="italic">{{spell.duration}}</div>
         </div>
     </div>
-    <div class="spell-card__description" [ngStyle]="{ 'font-size.px': calculateFontSize() }"
-        [innerHTML]="spell.description | diceBoldPipe">
+    <div class="mb-2.5 text-left text-[17px] leading-snug whitespace-pre-line print:mb-1 print:text-(length:--print-font-size) print:leading-[1.15]"
+        [style.--print-font-size.px]="calculateFontSize()" [innerHTML]="spell.description | diceBoldPipe">
     </div>
-    <div class="spell-card__description spell-card__higher-levels" [ngStyle]="{ 'font-size.px': calculateFontSize() }"
-        [innerHTML]="spell.atHigherLevels ? (spell.atHigherLevels| diceBoldPipe) : ''">
+    @if (spell.atHigherLevels) {
+    <div class="mb-2.5 text-left text-[17px] leading-snug whitespace-pre-line print:mb-1 print:text-(length:--print-font-size) print:leading-[1.15]"
+        [style.--print-font-size.px]="calculateFontSize()" [innerHTML]="spell.atHigherLevels | diceBoldPipe">
     </div>
-    <div class="spell-card__footer">
-        <div class="spell-card__class">{{spell.class}}</div>
-        <div class="spell-card__components">{{spell.components}}</div>
+    }
+    <div class="mt-auto flex justify-between gap-3 border-t border-black/40 pt-1 text-base italic print:text-[11px] print:leading-tight">
+        <div>{{spell.class}}</div>
+        <div>{{spell.components}}</div>
         <!-- <div class="spell-card__source">{{spell.source}}</div> -->
     </div>
 </div>
