@@ -1,5 +1,5 @@
 {
-  "name": "a17-5e-spellbook",
+  "name": "dnd-spellbook-manager",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",

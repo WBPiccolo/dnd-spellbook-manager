@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "a17-5e-spellbook": {
+    "dnd-spellbook-manager": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/a17-5e-spellbook",
+            "outputPath": "dist/dnd-spellbook-manager",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -62,10 +62,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "a17-5e-spellbook:build:production"
+              "buildTarget": "dnd-spellbook-manager:build:production"
             },
             "development": {
-              "buildTarget": "a17-5e-spellbook:build:development"
+              "buildTarget": "dnd-spellbook-manager:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -73,7 +73,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "a17-5e-spellbook:build"
+            "buildTarget": "dnd-spellbook-manager:build"
           }
         },
         "test": {

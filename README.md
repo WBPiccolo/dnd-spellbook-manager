@@ -1,4 +1,4 @@
-# A175eSpellbook
+# DnD Spellbook Manager
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.8. \
 I needed a simple application to handle my spell (custom ones too), so I wrote this.
