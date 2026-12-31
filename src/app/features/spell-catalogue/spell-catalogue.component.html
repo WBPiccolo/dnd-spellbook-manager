@@ -42,35 +42,19 @@
   <ul class="max-h-[420px] divide-y divide-field-edge/50 overflow-y-auto rounded-md border border-field-edge bg-field">
     @for (spell of results(); track spell.name) {
     <li>
-      <div class="flex items-stretch">
-        <button type="button"
-          class="flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-3 py-2.5 text-left hover:bg-table/10 focus-visible:-outline-offset-3 focus-visible:outline-table aria-disabled:cursor-default aria-disabled:bg-table/10"
-          [attr.aria-disabled]="isAdded(spell)" (click)="add(spell)">
-          <span class="w-4 shrink-0 text-center text-xl" aria-hidden="true">{{ isAdded(spell) ? '✓' : '+' }}</span>
-          <span class="min-w-0 leading-snug">
-            <span class="mr-2 font-bold">{{ spell.name }}</span>
-            <span class="text-base text-ink-soft italic">{{ spell.level === 0 ? 'Cantrip' : 'Level ' + spell.level }},
-              {{ spell.school }}{{ spell.requiresConcentration ? ', concentration' : '' }}{{ spell.isRitual ? ', ritual' : '' }}</span>
-            <span class="block text-base text-ink-soft">{{ spell.classes.join(', ') }}</span>
-          </span>
-          @if (isAdded(spell)) {
-          <span class="ml-auto shrink-0 text-base">Added</span>
-          }
-        </button>
-        <button type="button"
-          class="shrink-0 cursor-pointer px-4 text-base underline hover:bg-table/10 focus-visible:-outline-offset-3 focus-visible:outline-table"
-          [attr.aria-expanded]="openSpell() === spell.name" [attr.aria-label]="'Read ' + spell.name"
-          (click)="openSpell.set(openSpell() === spell.name ? '' : spell.name)">{{ openSpell() === spell.name ? 'Close' : 'Read' }}</button>
-      </div>
-      @if (openSpell() === spell.name) {
-      <div class="px-3 pt-1 pb-3 pl-10 text-base leading-snug wrap-anywhere">
-        <p class="mb-1.5 text-ink-soft">{{ spell.castingTime }} · {{ spell.range }} · {{ spell.duration }} · {{ spell.components }}</p>
-        <p class="whitespace-pre-line" [innerHTML]="spell.description | diceBoldPipe"></p>
-        @if (spell.atHigherLevels) {
-        <p class="mt-1.5 whitespace-pre-line" [innerHTML]="spell.atHigherLevels | diceBoldPipe"></p>
-        }
-      </div>
-      }
+      <button type="button"
+        class="group flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-left hover:bg-table/10 focus-visible:-outline-offset-3 focus-visible:outline-table aria-disabled:cursor-default aria-disabled:bg-table/10"
+        [attr.aria-disabled]="isAdded(spell)" (click)="add(spell)">
+        <span class="min-w-0 leading-snug">
+          <span class="mr-2 font-bold">{{ spell.name }}</span>
+          <span class="text-base text-ink-soft italic">{{ spell.level === 0 ? 'Cantrip' : 'Level ' + spell.level }},
+            {{ spell.school }}{{ spell.requiresConcentration ? ', concentration' : '' }}{{ spell.isRitual ? ', ritual' : '' }}</span>
+          <span class="block text-base text-ink-soft">{{ spell.classes.join(', ') }}</span>
+        </span>
+        <!-- Only looks like a button: the whole row is clickable -->
+        <span
+          class="shrink-0 rounded-md border border-table px-3 py-1.5 font-label text-[15px] font-semibold group-hover:bg-table group-hover:text-parchment group-aria-disabled:border-transparent group-aria-disabled:bg-transparent group-aria-disabled:text-ink">{{ isAdded(spell) ? '✓ Added' : 'Add' }}</span>
+      </button>
     </li>
     } @empty {
     <li class="px-3 py-6 text-center">No spells found. Only the spells of the free rules (SRD) are listed here.</li>

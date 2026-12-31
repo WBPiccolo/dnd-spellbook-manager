@@ -29,7 +29,7 @@
       <span class="text-ink-soft italic">Fill in the fields marked with *</span>
       }
       @if (editMode) {
-      <button type="button" class="btn ml-auto text-danger" (click)="manageDeleteClick()">Delete spell</button>
+      <button type="button" class="btn ml-auto text-danger" (click)="selectedSpell && askRemove(selectedSpell)">Delete spell</button>
       }
     </div>
     } @else if (openAccordion) {
@@ -43,12 +43,22 @@
   <div
     class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6 print:grid-cols-[repeat(3,66mm)] print:justify-center print:gap-[2mm]"
     #spellbook>
-    @for (spell of spellbookService.spellBookSignal(); track $index) {
-    <app-spell-card
-      class="block cursor-pointer rounded-xl transition-transform hover:-translate-y-1 motion-reduce:transition-none data-selected:outline-3 data-selected:outline-offset-4 data-selected:outline-brass print:break-inside-avoid print:outline-none!"
-      [spell]="spell" [attr.data-selected]="spell === selectedSpell ? '' : null"
-      role="button" tabindex="0" [attr.aria-label]="'Edit ' + spell.name" (click)="spellClick(spell)"
-      (keydown.enter)="spellClick(spell)" (keydown.space)="$event.preventDefault(); spellClick(spell)"></app-spell-card>
+    @for (spell of spellbookService.spellBookSignal(); track spell.spellID) {
+    <div class="relative transition-transform hover:-translate-y-1 motion-reduce:transition-none print:break-inside-avoid">
+      <app-spell-card
+        class="block h-full cursor-pointer rounded-xl data-selected:outline-3 data-selected:outline-offset-4 data-selected:outline-brass print:outline-none!"
+        [spell]="spell" [attr.data-selected]="spell === selectedSpell ? '' : null" role="button" tabindex="0"
+        [attr.aria-label]="'Edit ' + spell.name" (click)="spellClick(spell)" (keydown.enter)="spellClick(spell)"
+        (keydown.space)="$event.preventDefault(); spellClick(spell)"></app-spell-card>
+      <button type="button"
+        class="absolute -top-3 -right-3 grid size-9 cursor-pointer place-items-center rounded-full border-2 border-parchment bg-table text-parchment hover:bg-danger print:hidden"
+        [attr.aria-label]="'Remove ' + spell.name" (click)="askRemove(spell)">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          aria-hidden="true">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
     }
   </div>
 
@@ -58,4 +68,16 @@
     <p>Pick a spell from the rules, write your own, or import a spellbook you exported earlier.</p>
   </div>
   }
+
+  <dialog #removeDialog aria-labelledby="removeTitle"
+    class="m-auto w-[min(440px,calc(100%-32px))] rounded-xl bg-parchment p-6 text-ink backdrop:bg-black/60"
+    (close)="spellToRemove = null">
+    <h2 id="removeTitle" class="font-label text-xl font-semibold wrap-anywhere">Remove {{ spellToRemove?.name }}?</h2>
+    <p class="mt-2 mb-5">The card will be deleted from your spellbook.</p>
+    <div class="flex flex-wrap justify-end gap-3">
+      <button type="button" class="btn" (click)="removeDialog.close()">Cancel</button>
+      <button type="button" class="btn border-danger bg-danger text-parchment enabled:hover:bg-danger/85"
+        (click)="confirmRemove()">Remove</button>
+    </div>
+  </dialog>
 </div>

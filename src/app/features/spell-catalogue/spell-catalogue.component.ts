@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { CatalogueSpell, Spell, spellKey } from '../../../models/spell';
-import { DiceBoldPipePipe } from '../../shared/pipes/dice-bold-pipe.pipe';
 import { Edition, SpellCatalogueService } from '../../shared/services/spell-catalogue.service';
 
 @Component({
   selector: 'app-spell-catalogue',
-  imports: [DiceBoldPipePipe],
+  imports: [],
   templateUrl: './spell-catalogue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -19,8 +18,6 @@ export class SpellCatalogueComponent {
   readonly search = signal('');
   readonly level = signal('');
   readonly className = signal('');
-  /** Name of the spell whose text is shown */
-  readonly openSpell = signal('');
 
   readonly spells = signal<CatalogueSpell[]>([]);
   readonly status = signal<'loading' | 'ready' | 'error'>('loading');

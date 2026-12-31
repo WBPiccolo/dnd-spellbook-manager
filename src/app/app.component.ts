@@ -53,6 +53,10 @@ export class AppComponent implements OnInit {
   openAccordion: boolean = false;
   editMode: boolean = false;
   selectedSpell: Spell | null = null;
+  /** The spell of the confirmation dialog */
+  spellToRemove: Spell | null = null;
+
+  @ViewChild('removeDialog') removeDialog!: ElementRef<HTMLDialogElement>;
 
   @ViewChild('spellbook') spellbookRef!: ElementRef;
 
@@ -84,13 +88,20 @@ export class AppComponent implements OnInit {
     this.closeForm();
   }
 
-  manageDeleteClick() {
-    // The saved spell, not the form: its name may have been changed meanwhile
-    const spell: Spell = this.selectedSpell ?? this.spellForm.value;
-    console.log('manageDeleteClick', spell);
-    this.spellbookService.deleteSpell(spell);
-    this.scrollToSpellbook();
-    this.closeForm();
+  askRemove(spell: Spell) {
+    this.spellToRemove = spell;
+    this.removeDialog.nativeElement.showModal();
+  }
+
+  confirmRemove() {
+    const spell = this.spellToRemove;
+    if (spell) {
+      this.spellbookService.deleteSpell(spell);
+      if (spell === this.selectedSpell) {
+        this.closeForm();
+      }
+    }
+    this.removeDialog.nativeElement.close();
   }
 
   manageExportClick() {
