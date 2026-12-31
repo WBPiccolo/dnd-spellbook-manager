@@ -41,7 +41,7 @@
 
   <!-- Printed on A4: 9 cards per page, 66 x 86 mm each -->
   <div
-    class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6 print:grid-cols-[repeat(3,66mm)] print:justify-center print:gap-[0.8mm]"
+    class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6 print:grid-cols-[repeat(3,66mm)] print:justify-center print:gap-[2mm]"
     #spellbook>
     @for (spell of spellbookService.spellBookSignal(); track $index) {
     <app-spell-card

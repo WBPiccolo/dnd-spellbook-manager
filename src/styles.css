@@ -17,10 +17,10 @@
   --font-text: 'EB Garamond', Georgia, serif;
 }
 
-/* Three 66 mm cards need 200 mm of the 210 mm of an A4 page */
+/* Three 66 mm cards with 2 mm between them take 202 mm: the whole width left by the margins */
 @page {
   size: A4 portrait;
-  margin: 5mm;
+  margin: 4mm;
 }
 
 @layer base {
